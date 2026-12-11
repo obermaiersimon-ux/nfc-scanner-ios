@@ -1,0 +1,23 @@
+# Prüft bei jeder Änderung kostenlos, ob die App fehlerfrei kompiliert (ohne Signatur, ohne Apple-Konto).
+name: Build-Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Kompilieren
+        run: |
+          xcodebuild build \
+            -project RFIDScanner.xcodeproj \
+            -scheme RFIDScanner \
+            -configuration Debug \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO
